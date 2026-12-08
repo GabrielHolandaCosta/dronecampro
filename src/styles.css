@@ -23,6 +23,65 @@
 .watermark{flex-direction:column;gap:4px;opacity:.65;font-size:clamp(14px,1.8vw,24px);text-shadow:0 1px 3px #0005;transform:rotate(-18deg)}.watermark strong{font-weight:800;letter-spacing:1.4px}.watermark small{font-size:8px;font-weight:700;letter-spacing:.6px}.lightbox-visual .watermark{font-size:30px}.lightbox-visual .watermark small{font-size:11px}.gallery-rights{padding:12px 30px;background:#f6f8f1;border-bottom:1px solid var(--line);font-size:12px;line-height:1.7;color:#667357}.copyright-notice{border:1px solid var(--line);border-radius:10px;padding:20px 24px;margin-bottom:35px;background:#f8faf4}.copyright-notice strong{font-size:14px}.copyright-notice p{font-size:12px;line-height:1.9;color:var(--muted);margin-top:8px}.copyright-notice a{text-decoration:underline}@media(max-width:640px){.gallery-rights{padding:12px 17px}.watermark{font-size:14px}.watermark small{font-size:7px}.copyright-notice{padding:17px}}
 
 /* Keep scrolling and photo selection light on mobile and desktop. */
-.backdrop,.modal,.drawer{animation:none}.backdrop{backdrop-filter:none;-webkit-backdrop-filter:none}.drawer-open #modal-root{visibility:hidden}.drawer-open .whatsapp-contact,.locked .whatsapp-contact,.locked .floating-help{display:none}
-.modal,.drawer-body{overscroll-behavior:contain;scroll-behavior:auto}.photo-card{contain:layout paint}.photo-preview img,.album-image-btn img{transition:none}.photo-preview:hover img,.album-image-btn:hover img{transform:none}.photo-card,.cart-row{animation:none}.photo-preview{display:block;width:100%}.photo-preview img{decoding:async}.album-footer{flex-wrap:wrap}.context-whatsapp{display:block;color:#126b3c;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}.drawer-foot>.context-whatsapp,.checkout-summary>.context-whatsapp{margin-bottom:14px}
-.whatsapp-contact{position:fixed;right:25px;bottom:84px;z-index:35;display:flex;align-items:center;gap:9px;padding:13px 17px;border-radius:30px;background:#146c40;color:#fff;font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 3px 12px #10291a20}.whatsapp-contact svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.whatsapp-contact:hover{background:#105632}.whatsapp-contact:focus-visible,.context-whatsapp:focus-visible{outline:3px solid #bff34c;outline-offset:4px}@media(max-width:640px){.whatsapp-contact{right:16px;bottom:76px;padding:11px 13px}.album-footer>.context-whatsapp{flex-basis:100%}}
+.backdrop,.modal,.drawer{animation:none}.backdrop{backdrop-filter:none;-webkit-backdrop-filter:none}.drawer-open #modal-root{visibility:hidden}.locked .floating-help{display:none}
+.modal,.drawer-body{overscroll-behavior:contain;scroll-behavior:auto}.photo-card{contain:layout paint}.photo-preview img,.album-image-btn img{transition:none}.photo-preview:hover img,.album-image-btn:hover img{transform:none}.photo-card,.cart-row{animation:none}.photo-preview{display:block;width:100%}.photo-preview img{decoding:async}
+/* WhatsApp lives alongside help and the purchase steps. */
+.support-card {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  max-width: 370px;
+  margin-top: 24px;
+  padding: 18px;
+  border: 1px solid #dbe5d6;
+  border-radius: 12px;
+  background: #f3f7ef;
+}
+.support-card h3 { font-size: 16px; }
+.support-card p { margin: 5px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.support-whatsapp {
+  min-height: 44px;
+  padding: 10px 15px;
+  background: #146c40;
+  color: #fff;
+  text-decoration: none;
+}
+.support-whatsapp:hover { background: #105632; }
+.support-whatsapp svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.support-whatsapp:focus-visible, .context-whatsapp:focus-visible {
+  outline: 2px solid #146c40;
+  outline-offset: 3px;
+}
+.gallery-rights {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  column-gap: 20px;
+}
+.gallery-rights > span { flex: 1 1 280px; }
+.context-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  color: #126b3c;
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.drawer-foot > .context-whatsapp { margin-bottom: -12px; }
+@media (max-width: 640px) {
+  .support-card { max-width: none; justify-items: stretch; }
+  .support-whatsapp { justify-content: center; }
+  .gallery-rights { padding-bottom: 4px; }
+}
