@@ -1,28 +1,275 @@
-export const image = (id, width = 1200) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`;
-export const pictures = [
-  'photo-1530143311094-34d807799e8f',
-  'photo-1552674605-db6ffd4facb5',
-  'photo-1461896836934-ffe607ba8211',
-  'photo-1551632811-561732d1e306',
-  'photo-1476480862126-209bfaa8edc8',
-  'photo-1547347298-4074fc3086f0',
-  'photo-1517649763962-0c623066013b',
-  'photo-1502680390469-be75c86b636f',
-  'photo-1502904550040-7534597429ae',
-  'photo-1483721310020-03333e577078',
-  'photo-1530549387789-4c1017266635',
-  'photo-1538805060514-97d9cc17730c'
-];
-const albums = [
-  {id:'desafio-da-cidade',title:'Desafio da cidade',category:'Corrida',location:'São Paulo, SP',date:'2026-12-06',cover:image(pictures[2]),coverPosition:'center',description:'A energia da largada. O ritmo de cada quilômetro. O seu melhor na linha de chegada.',price:24.90,featured:true,photoIndexes:[2,4,1,5,11,3,9,0,4,5,2,11]},
-  {id:'entre-trilhas',title:'Entre trilhas e montanhas',category:'Trail',location:'Mantiqueira, SP',date:'2026-12-05',cover:image(pictures[3]),coverPosition:'center',description:'Novos caminhos, ar puro e a liberdade de ir um pouco mais longe.',price:29.90,featured:true,photoIndexes:[3,9,4,11,3,1,9,4]},
-  {id:'pedal-de-domingo',title:'Pedal de domingo',category:'Ciclismo',location:'São Paulo, SP',date:'2026-11-29',cover:image(pictures[6]),coverPosition:'center',description:'Cada curva conta uma história. Reviva os melhores momentos do seu pedal.',price:24.90,featured:true,photoIndexes:[6,8,6,3,8,6,9,8]},
-  {id:'primeira-luz',title:'Primeira luz, última onda',category:'Surf',location:'Santos, SP',date:'2026-11-28',cover:image(pictures[7]),coverPosition:'center',description:'Aquele encontro entre você, o mar e o instante perfeito.',price:29.90,featured:true,photoIndexes:[7,0,7,10,0,7]},
-  {id:'ritmo-no-parque',title:'Ritmo no parque',category:'Corrida',location:'São Paulo, SP',date:'2026-11-22',cover:image(pictures[4]),coverPosition:'center',description:'O parque, a sua turma e mais uma manhã para guardar.',price:19.90,featured:false,photoIndexes:[4,11,9,1,5,4]},
-  {id:'linha-de-chegada',title:'Além da linha de chegada',category:'Corrida',location:'Curitiba, PR',date:'2026-11-15',cover:image(pictures[5]),coverPosition:'center',description:'O esforço vira conquista. E a conquista merece uma boa foto.',price:24.90,featured:false,photoIndexes:[5,2,11,4,1,9]}
-];
 export const seed = {
-  settings:{name:'DroneCamPro',bio:'Por trás de cada foto, um olhar atento ao que faz aquele instante ser seu. Esta é uma prévia do espaço da DroneCamPro: um lugar para transformar movimento, emoção e pequenas grandes conquistas em lembranças.',instagram:'https://www.instagram.com/dronecampro/',hero:image(pictures[1],2400)},
-  albums:albums.map(({photoIndexes,...album})=>({...album,published:true,demo:true})),
-  photos:albums.flatMap(album=>album.photoIndexes.map((idx,i)=>({id:album.id+'-'+(i+1),albumId:album.id,title:'Registro '+String(i+1).padStart(3,'0'),preview:image(pictures[idx]),original:image(pictures[idx],2400),bibs:[String([123,247,308,412,528,637][i%6])],demo:true,width:1600,height:i%3===0?2100:1100})))
+  "settings": {
+    "name": "DroneCamPro",
+    "bio": "Olhares aéreos, resultados profissionais. A DroneCamPro registra ensaios, passeios e momentos especiais em Maceió, Alagoas. Do farol às piscinas naturais, da aventura sobre as águas às lembranças em família: escolha o instante que tem a sua cara.",
+    "instagram": "https://www.instagram.com/dronecampro/",
+    "hero": "/portfolio/farol-horizontal.png"
+  },
+  "albums": [
+    {
+      "id": "desafio-da-cidade",
+      "title": "Jet ski nas águas de Maceió",
+      "category": "Jet ski",
+      "location": "Maceió, AL",
+      "date": "2026-12-08",
+      "cover": "/portfolio/ee0d4f5f1a51d504.jpg",
+      "coverPosition": "center",
+      "description": "Seleção de fotografias publicadas no @dronecampro. Galeria organizada para demonstração em Maceió, Alagoas.",
+      "price": 24.9,
+      "featured": true,
+      "published": true,
+      "demo": true
+    },
+    {
+      "id": "entre-trilhas",
+      "title": "Aventura de quadriciclo",
+      "category": "Quadriciclo",
+      "location": "Maceió, AL",
+      "date": "2026-12-08",
+      "cover": "/portfolio/c2c9cc76a91b6c14.jpg",
+      "coverPosition": "center",
+      "description": "Seleção de fotografias publicadas no @dronecampro. Galeria organizada para demonstração em Maceió, Alagoas.",
+      "price": 24.9,
+      "featured": true,
+      "published": true,
+      "demo": true
+    },
+    {
+      "id": "pedal-de-domingo",
+      "title": "A dois, à beira-mar",
+      "category": "Ensaios",
+      "location": "Maceió, AL",
+      "date": "2026-12-08",
+      "cover": "/portfolio/10cb28278b2b9036.jpg",
+      "coverPosition": "center",
+      "description": "Seleção de fotografias publicadas no @dronecampro. Galeria organizada para demonstração em Maceió, Alagoas.",
+      "price": 24.9,
+      "featured": true,
+      "published": true,
+      "demo": true
+    },
+    {
+      "id": "primeira-luz",
+      "title": "Seu momento na praia",
+      "category": "Ensaios",
+      "location": "Maceió, AL",
+      "date": "2026-12-08",
+      "cover": "/portfolio/d56562ada6bb455e.jpg",
+      "coverPosition": "center",
+      "description": "Seleção de fotografias publicadas no @dronecampro. Galeria organizada para demonstração em Maceió, Alagoas.",
+      "price": 24.9,
+      "featured": true,
+      "published": true,
+      "demo": true
+    },
+    {
+      "id": "ritmo-no-parque",
+      "title": "Pequenas grandes celebrações",
+      "category": "Celebrações",
+      "location": "Maceió, AL",
+      "date": "2026-12-08",
+      "cover": "/portfolio/e8ce7f17405d16b5.jpg",
+      "coverPosition": "center",
+      "description": "Seleção de fotografias publicadas no @dronecampro. Galeria organizada para demonstração em Maceió, Alagoas.",
+      "price": 24.9,
+      "featured": true,
+      "published": true,
+      "demo": true
+    },
+    {
+      "id": "linha-de-chegada",
+      "title": "Farol e piscinas naturais",
+      "category": "Paisagens",
+      "location": "Maceió, AL",
+      "date": "2026-12-08",
+      "cover": "/portfolio/farol-horizontal.png",
+      "description": "O litoral de Maceió em dois olhares. Fotografias fornecidas para esta apresentação.",
+      "price": 24.9,
+      "featured": true,
+      "published": true,
+      "demo": true
+    }
+  ],
+  "photos": [
+    {
+      "id": "desafio-da-cidade-1",
+      "albumId": "desafio-da-cidade",
+      "title": "Foto 001",
+      "preview": "/portfolio/ee0d4f5f1a51d504.jpg",
+      "original": "/portfolio/ee0d4f5f1a51d504.jpg",
+      "bibs": [
+        "001"
+      ],
+      "demo": true,
+      "width": 640,
+      "height": 800,
+      "source": "https://www.instagram.com/dronecampro/"
+    },
+    {
+      "id": "desafio-da-cidade-2",
+      "albumId": "desafio-da-cidade",
+      "title": "Foto 002",
+      "preview": "/portfolio/b5b8fc834cd51fc0.jpg",
+      "original": "/portfolio/b5b8fc834cd51fc0.jpg",
+      "bibs": [
+        "002"
+      ],
+      "demo": true,
+      "width": 640,
+      "height": 800,
+      "source": "https://www.instagram.com/dronecampro/"
+    },
+    {
+      "id": "desafio-da-cidade-3",
+      "albumId": "desafio-da-cidade",
+      "title": "Foto 003",
+      "preview": "/portfolio/545519fdf07220fb.jpg",
+      "original": "/portfolio/545519fdf07220fb.jpg",
+      "bibs": [
+        "003"
+      ],
+      "demo": true,
+      "width": 640,
+      "height": 800,
+      "source": "https://www.instagram.com/dronecampro/"
+    },
+    {
+      "id": "desafio-da-cidade-4",
+      "albumId": "desafio-da-cidade",
+      "title": "Foto 004",
+      "preview": "/portfolio/911e862dafbf694e.jpg",
+      "original": "/portfolio/911e862dafbf694e.jpg",
+      "bibs": [
+        "004"
+      ],
+      "demo": true,
+      "width": 640,
+      "height": 800,
+      "source": "https://www.instagram.com/dronecampro/"
+    },
+    {
+      "id": "desafio-da-cidade-5",
+      "albumId": "desafio-da-cidade",
+      "title": "Foto 005",
+      "preview": "/portfolio/0213d45b2a026348.jpg",
+      "original": "/portfolio/0213d45b2a026348.jpg",
+      "bibs": [
+        "005"
+      ],
+      "demo": true,
+      "width": 640,
+      "height": 800,
+      "source": "https://www.instagram.com/dronecampro/"
+    },
+    {
+      "id": "entre-trilhas-1",
+      "albumId": "entre-trilhas",
+      "title": "Foto 001",
+      "preview": "/portfolio/c2c9cc76a91b6c14.jpg",
+      "original": "/portfolio/c2c9cc76a91b6c14.jpg",
+      "bibs": [
+        "001"
+      ],
+      "demo": true,
+      "width": 640,
+      "height": 800,
+      "source": "https://www.instagram.com/dronecampro/"
+    },
+    {
+      "id": "entre-trilhas-2",
+      "albumId": "entre-trilhas",
+      "title": "Foto 002",
+      "preview": "/portfolio/957374037e1e1352.jpg",
+      "original": "/portfolio/957374037e1e1352.jpg",
+      "bibs": [
+        "002"
+      ],
+      "demo": true,
+      "width": 640,
+      "height": 800,
+      "source": "https://www.instagram.com/dronecampro/"
+    },
+    {
+      "id": "entre-trilhas-3",
+      "albumId": "entre-trilhas",
+      "title": "Foto 003",
+      "preview": "/portfolio/6358e40cadba376c.jpg",
+      "original": "/portfolio/6358e40cadba376c.jpg",
+      "bibs": [
+        "003"
+      ],
+      "demo": true,
+      "width": 640,
+      "height": 800,
+      "source": "https://www.instagram.com/dronecampro/"
+    },
+    {
+      "id": "pedal-de-domingo-1",
+      "albumId": "pedal-de-domingo",
+      "title": "Foto 001",
+      "preview": "/portfolio/10cb28278b2b9036.jpg",
+      "original": "/portfolio/10cb28278b2b9036.jpg",
+      "bibs": [
+        "001"
+      ],
+      "demo": true,
+      "width": 640,
+      "height": 800,
+      "source": "https://www.instagram.com/dronecampro/"
+    },
+    {
+      "id": "primeira-luz-1",
+      "albumId": "primeira-luz",
+      "title": "Foto 001",
+      "preview": "/portfolio/d56562ada6bb455e.jpg",
+      "original": "/portfolio/d56562ada6bb455e.jpg",
+      "bibs": [
+        "001"
+      ],
+      "demo": true,
+      "width": 640,
+      "height": 800,
+      "source": "https://www.instagram.com/dronecampro/"
+    },
+    {
+      "id": "ritmo-no-parque-1",
+      "albumId": "ritmo-no-parque",
+      "title": "Foto 001",
+      "preview": "/portfolio/e8ce7f17405d16b5.jpg",
+      "original": "/portfolio/e8ce7f17405d16b5.jpg",
+      "bibs": [
+        "001"
+      ],
+      "demo": true,
+      "width": 640,
+      "height": 800,
+      "source": "https://www.instagram.com/dronecampro/"
+    },
+    {
+      "id": "linha-de-chegada-1",
+      "albumId": "linha-de-chegada",
+      "title": "Farol · Vista da orla",
+      "preview": "/portfolio/farol-horizontal.png",
+      "original": "/portfolio/farol-horizontal.png",
+      "bibs": [
+        "001"
+      ],
+      "demo": true,
+      "width": 1000,
+      "height": 800
+    },
+    {
+      "id": "linha-de-chegada-2",
+      "albumId": "linha-de-chegada",
+      "title": "Farol · Detalhes",
+      "preview": "/portfolio/farol-vertical.png",
+      "original": "/portfolio/farol-vertical.png",
+      "bibs": [
+        "002"
+      ],
+      "demo": true,
+      "width": 1000,
+      "height": 800
+    }
+  ]
 };
