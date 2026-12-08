@@ -22,7 +22,7 @@ const albums = [
   {id:'linha-de-chegada',title:'Além da linha de chegada',category:'Corrida',location:'Curitiba, PR',date:'2026-11-15',cover:image(pictures[5]),coverPosition:'center',description:'O esforço vira conquista. E a conquista merece uma boa foto.',price:24.90,featured:false,photoIndexes:[5,2,11,4,1,9]}
 ];
 export const seed = {
-  settings:{name:'Paulo Fotos',bio:'Por trás de cada foto, um olhar atento ao que faz aquele instante ser seu. Esta é uma prévia do espaço do Paulo: um lugar para transformar movimento, emoção e pequenas grandes conquistas em lembranças.',instagram:'',hero:image(pictures[1],2400)},
+  settings:{name:'DroneCamPro',bio:'Por trás de cada foto, um olhar atento ao que faz aquele instante ser seu. Esta é uma prévia do espaço da DroneCamPro: um lugar para transformar movimento, emoção e pequenas grandes conquistas em lembranças.',instagram:'https://www.instagram.com/dronecampro/',hero:image(pictures[1],2400)},
   albums:albums.map(({photoIndexes,...album})=>({...album,published:true,demo:true})),
   photos:albums.flatMap(album=>album.photoIndexes.map((idx,i)=>({id:album.id+'-'+(i+1),albumId:album.id,title:'Registro '+String(i+1).padStart(3,'0'),preview:image(pictures[idx]),original:image(pictures[idx],2400),bibs:[String([123,247,308,412,528,637][i%6])],demo:true,width:1600,height:i%3===0?2100:1100})))
 };
