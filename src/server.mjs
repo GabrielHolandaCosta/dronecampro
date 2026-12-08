@@ -1,5 +1,8 @@
 import {seed} from './seed.mjs';
 
+const demoPreviews = new Map(seed.photos.map(photo => [photo.original, photo.preview]));
+
+
 const enc=new TextEncoder();
 const json=(value,status=200,extra={})=>new Response(JSON.stringify(value),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...extra}});
 const fail=(message,status=400)=>{throw Object.assign(new Error(message),{status})};
@@ -12,7 +15,18 @@ async function passwordHash(password,salt){const key=await crypto.subtle.importK
 async function sign(value,secret){const key=await crypto.subtle.importKey('raw',enc.encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);return b64(await crypto.subtle.sign('HMAC',key,enc.encode(value)));}
 async function isAdmin(request,env){if(!env.ADMIN_SESSION_SECRET||!env.ADMIN_EMAIL)return false;try{const token=(request.headers.get('Cookie')||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('pf_session='))?.slice(11);if(!token)return false;const[payload,sig]=token.split('.');if(!payload||!sig)return false;const expected=await sign(payload,env.ADMIN_SESSION_SECRET);if(!equal(enc.encode(expected),enc.encode(sig)))return false;const session=JSON.parse(new TextDecoder().decode(unb64(payload)));return session.email===env.ADMIN_EMAIL.toLowerCase()&&session.exp>Date.now();}catch{return false}}
 function bucket(env){if(!env.BUCKET)fail('O armazenamento do site ainda não está disponível. Tente novamente em instantes.',503);return env.BUCKET;}
-async function catalog(env){const object=await bucket(env).get('catalog.json');if(!object)return{...structuredClone(seed),version:'initial'};const saved=await object.json();if(saved.photos.some(p=>p.demo&&p.preview?.includes('images.unsplash.com'))){const oldIds=new Set(saved.albums.filter(a=>a.demo).map(a=>a.id));saved.albums=[...structuredClone(seed.albums),...saved.albums.filter(a=>!oldIds.has(a.id))];saved.photos=[...structuredClone(seed.photos),...saved.photos.filter(p=>!oldIds.has(p.albumId))];saved.settings={...saved.settings,name:'DroneCamPro',bio:seed.settings.bio};}return{...saved,version:object.etag};}
+async function catalog(env){const object=await bucket(env).get('catalog.json');if(!object)return{...structuredClone(seed),version:'initial'};const saved=await object.json();if(saved.photos.some(p=>p.demo&&p.preview?.includes('images.unsplash.com'))){const oldIds=new Set(saved.albums.filter(a=>a.demo).map(a=>a.id));saved.albums=[...structuredClone(seed.albums),...saved.albums.filter(a=>!oldIds.has(a.id))];saved.photos=[...structuredClone(seed.photos),...saved.photos.filter(p=>!oldIds.has(p.albumId))];saved.settings={...saved.settings,name:'DroneCamPro',bio:seed.settings.bio};}
+  // Stored catalogs may still reference the demo files from before the new watermark.
+  for (const photo of saved.photos) {
+    if (photo.demo && photo.preview === photo.original && demoPreviews.has(photo.original)) {
+      photo.preview = demoPreviews.get(photo.original);
+    }
+  }
+  for (const album of saved.albums) {
+    if (album.demo && demoPreviews.has(album.cover)) album.cover = demoPreviews.get(album.cover);
+  }
+  return {...saved, version:object.etag};
+}
 function publicCatalog(data){const albums=data.albums.filter(a=>a.published);return{settings:data.settings,albums,photos:data.photos.filter(p=>albums.some(a=>a.id===p.albumId)).map(({original,...p})=>p)};}
 function validateCatalog(data){if(!data||!Array.isArray(data.albums)||!Array.isArray(data.photos)||data.albums.length>500||data.photos.length>10000)fail('O catálogo é inválido ou excede o limite desta demonstração.');if(!data.settings||!safeString(data.settings.name,50)||!data.settings.name.trim()||!safeString(data.settings.bio,1200))fail('Confira o nome e a apresentação.');const urlOk=s=>typeof s==='string'&&(((s.startsWith('/media/previews/')||s.startsWith('/portfolio/'))||s.startsWith('data:image/png;base64,'))||/^https:\/\/images\.unsplash\.com\/photo-[a-zA-Z0-9-]+\?/.test(s));if(!urlOk(data.settings.hero))fail('Imagem de apresentação inválida.');const ids=new Set();for(const a of data.albums){if(!safeString(a.id,100)||!a.id||ids.has(a.id)||!safeString(a.title,100)||!a.title.trim()||!safeString(a.location,100)||!safeString(a.description,600)||!/^\d{4}-\d{2}-\d{2}$/.test(a.date)||!Number.isFinite(new Date(a.date+'T12:00:00').valueOf())||!['Corrida','Ciclismo','Trail','Surf','Outros','Jet ski','Quadriciclo','Ensaios','Celebrações','Paisagens'].includes(a.category)||typeof a.published!=='boolean'||!Number.isFinite(a.price)||a.price<1||a.price>9999||!urlOk(a.cover))fail('Confira os dados da galeria.');ids.add(a.id);}const photos=new Set();for(const p of data.photos){if(!safeString(p.id,100)||!p.id||photos.has(p.id)||!ids.has(p.albumId)||!safeString(p.title,120)||!urlOk(p.preview)||!Array.isArray(p.bibs)||p.bibs.length>20||p.bibs.some(x=>!safeString(x,20)))fail('Confira os dados das fotos.');if(p.demo){if(!urlOk(p.original))fail('Foto demonstrativa inválida.')}else if(!/^originals\/[a-f0-9-]+\.(jpg|png|webp)$/.test(p.original))fail('Arquivo original inválido.');photos.add(p.id);}}
 async function saveCatalog(env,next,version){validateCatalog(next);delete next.version;const current=await catalog(env);if(version!==current.version)fail('A galeria foi alterada em outra janela. Feche e reabra o painel antes de salvar.',409);const result=await bucket(env).put('catalog.json',JSON.stringify(next),{httpMetadata:{contentType:'application/json'},onlyIf:version==='initial'?{etagDoesNotMatch:'*'}:{etagMatches:version}});if(!result)fail('Houve outra alteração. Reabra o painel e tente novamente.',409);return{...next,version:result.etag};}
