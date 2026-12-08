@@ -103,3 +103,10 @@
 @media (max-width: 640px) {
   .lightbox-visual { height: 58dvh; padding-inline: 10px; }
 }
+
+.about-visual::before{content:"";position:absolute;inset:0;border-radius:12px;background:linear-gradient(#102a2b38,#102a2b38),url("/portfolio/farol-vertical.png") center 48% / cover no-repeat}.about-visual img{object-fit:contain;object-position:center;background:transparent}.photo-credit{z-index:1}
+
+/* O quadro acompanha a proporção da fotografia. */
+.about-visual{height:auto!important;min-height:0!important;aspect-ratio:864/1152;width:min(100%,430px);justify-self:center;margin-right:0!important}.about-visual::before{display:none}.about-visual>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain!important;background:transparent;border-radius:12px}.about-sticker{right:-12px}@media(max-width:640px){.about-visual{width:min(calc(100% - 24px),390px)}.about-sticker{right:-12px;bottom:25px}}
+
+.brand-mark{display:block;flex:none;overflow:hidden;border-radius:50%}.brand-mark img{width:100%;height:100%;object-fit:cover}.sticker-logo{width:62px;height:62px;border-radius:50%;object-fit:cover}.cta-brand{position:absolute;right:4%;top:50%;transform:translateY(-50%) rotate(9deg);width:180px;height:180px;object-fit:cover;border-radius:50%;opacity:.14;pointer-events:none}@media(max-width:640px){.sticker-logo{width:48px;height:48px}.cta-brand{width:115px;height:115px;right:-18px}}
