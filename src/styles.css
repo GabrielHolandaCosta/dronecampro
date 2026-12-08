@@ -81,6 +81,7 @@
 }
 .drawer-foot > .context-whatsapp { margin-bottom: -12px; }
 @media (max-width: 640px) {
+  .floating-help { display: none; }
   .support-card { max-width: none; justify-items: stretch; }
   .support-whatsapp { justify-content: center; }
   .gallery-rights { padding-bottom: 4px; }
