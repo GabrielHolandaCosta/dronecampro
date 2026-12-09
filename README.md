@@ -2,7 +2,7 @@
 
 Site de fotografia com galerias organizadas por local e data. O visitante pode procurar fotos, selecionar imagens e consultar a compra pelo WhatsApp. O painel do fotógrafo permite enviar várias fotos, com marca d’água nas prévias.
 
-> **Situação atual:** o pagamento online e a entrega automática das fotos ainda não estão integrados. Algumas fotos e datas exibidas na galeria fazem parte do conteúdo inicial do projeto.
+> **Situação atual:** o pagamento online e a entrega automática das fotos ainda não estão integrados.
 
 ## Estrutura principal
 
@@ -53,3 +53,4 @@ O servidor usa as configurações `ADMIN_EMAIL`, `ADMIN_PASSWORD` e `SESSION_SEC
 O site de teste está hospedado no Sites, com banco D1 e arquivos R2 associados. Alterações de código precisam ser compiladas e publicadas para aparecer no site; um envio ao GitHub, por si só, não atualiza essa hospedagem.
 
 Para vendas automáticas, ainda é necessário integrar um provedor de pagamentos, confirmar o pagamento no servidor e implementar uma entrega segura dos arquivos originais. Antes de usar com clientes, também é necessário validar o painel, o envio em lote e o fluxo completo em um ambiente de teste.
+
