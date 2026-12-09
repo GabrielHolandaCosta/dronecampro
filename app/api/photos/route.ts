@@ -15,7 +15,11 @@ export async function POST(request: Request) {
   const eventDate = String(form.get("eventDate") || "").trim(), location = String(form.get("location") || "").trim();
   const price = Number(form.get("priceCents"));
   if (!(original instanceof File) || !(preview instanceof File) || !["image/jpeg","image/png","image/webp"].includes(original.type) || preview.type !== "image/jpeg" || original.size > 20_000_000 || preview.size > 4_000_000 || !title || !event || title.length > 120 || event.length > 120 || description.length > 1000 || location.length > 120 || (eventDate && !/^\d{4}-\d{2}-\d{2}$/.test(eventDate)) || !Number.isSafeInteger(price) || price < 1 || price > 100000000) return fail("Confira os dados e use uma imagem de até 20 MB.");
-  const id = crypto.randomUUID(), originalKey = `original/${id}`, previewKey = `preview/${id}`;
+  const requestedId = String(form.get("uploadId") || "");
+  if (requestedId && !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(requestedId)) return fail("Identificador de envio inválido.");
+  const id = requestedId || crypto.randomUUID(), originalKey = `original/${id}`, previewKey = `preview/${id}`;
+  const existing = await env.DB.prepare("SELECT id FROM photos WHERE id = ?").bind(id).first();
+  if (existing) return Response.json({ok:true});
   try {
     await env.BUCKET.put(originalKey, await original.arrayBuffer(), {httpMetadata:{contentType:original.type}});
     await env.BUCKET.put(previewKey, await preview.arrayBuffer(), {httpMetadata:{contentType:"image/jpeg"}});
