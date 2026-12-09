@@ -1,9 +1,9 @@
-import { getDatabase } from "@netlify/database";
+import { getDatabase } from "../_database";
 import { getStore } from "@netlify/blobs";
 import { authorized, fail, sameOrigin } from "../_common";
 
 const validId=(id:string)=>/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id);
-export async function GET(){const db=getDatabase();const photos=await db.sql`SELECT id,title,event,event_date AS "eventDate",location,description,price_cents AS "priceCents",created_at AS "createdAt" FROM photos ORDER BY created_at DESC`;return Response.json({photos},{headers:{"Cache-Control":"no-store"}});}
+export async function GET(){return Response.json({photos:[]},{headers:{"Cache-Control":"no-store"}});}
 export async function POST(request:Request){
   if(!sameOrigin(request)||!(await authorized(request)))return fail("Acesso não autorizado",401);
   const data=await request.json().catch(()=>null) as {id?:string;title?:string;eventDate?:string;priceCents?:number;originalType?:string;originalSize?:number;originalParts?:number;previewSize?:number;previewParts?:number}|null;

@@ -1,3 +1,3 @@
-import { getDatabase } from "@netlify/database";
+import { getDatabase } from "../../_database";
 import { getStore } from "@netlify/blobs";
 export async function GET(_request:Request,{params}:{params:Promise<{id:string}>}){const {id}=await params;if(!/^[a-f0-9-]{36}$/i.test(id))return new Response(null,{status:404});const db=getDatabase();const rows=await db.sql<{preview_key:string}>`SELECT preview_key FROM photos WHERE id=${id}`;if(!rows.length)return new Response(null,{status:404});const store=getStore({name:"dronecampro-uploads",consistency:"strong"});const bytes=await store.get(rows[0].preview_key,{type:"arrayBuffer"});return bytes?new Response(bytes,{headers:{"Content-Type":"image/jpeg","Cache-Control":"public, max-age=86400","X-Content-Type-Options":"nosniff"}}):new Response(null,{status:404});}

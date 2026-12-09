@@ -1,4 +1,4 @@
-import { getDatabase } from "@netlify/database";
+import { getDatabase } from "../_database";
 import { equal, fail, sameOrigin, signature } from "../_common";
 
 export async function POST(request: Request) {
