@@ -5,8 +5,8 @@ export const metadata: Metadata = {
   title: "DroneCamPro | Seus momentos em foco",
   description: "Encontre as fotos dos seus melhores momentos com a DroneCamPro.",
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
+    icon: "/favicon.svg?v=2",
+    shortcut: "/favicon.svg?v=2",
   },
 };
 

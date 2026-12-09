@@ -21,6 +21,7 @@ const steps = [
 ];
 
 export default function Home() {
+  const [entered, setEntered] = useState(false);
   const [step, setStep] = useState(-1);
   const [query, setQuery] = useState("");
   const [photos, setPhotos] = useState<Photo[]>([]);
@@ -32,7 +33,7 @@ export default function Home() {
   const [notice, setNotice] = useState("");
   const [noticeKey, setNoticeKey] = useState(0);
   const noticeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  useEffect(() => { fetch("/api/photos").then(async r=>await r.json() as {photos?:Photo[]}).then(data=>setPhotos(data.photos || [])).catch(()=>{}); }, []);
+  useEffect(() => { try { if (sessionStorage.getItem("dronecampro-visit") === "1") setEntered(true); } catch {} fetch("/api/photos").then(async r=>await r.json() as {photos?:Photo[]}).then(data=>setPhotos(data.photos || [])).catch(()=>{}); }, []);
   useEffect(() => () => { if (noticeTimer.current) clearTimeout(noticeTimer.current); }, []);
   useEffect(() => { if (!cartOpen) return; const onKey = (event:KeyboardEvent) => { if (event.key === "Escape") setCartOpen(false); }; window.addEventListener("keydown", onKey); return () => window.removeEventListener("keydown", onKey); }, [cartOpen]);
   const allPhotos = [...demos, ...photos];
@@ -50,6 +51,7 @@ export default function Home() {
   function openCart() { setNotice(""); setCartOpen(true); }
   const orderMessage = `Olá! Gostaria de comprar estas fotos:\n${cart.map(photo=>`• ${photo.title} (${photo.event}) — ${money(photo.priceCents)}`).join("\n")}\nSubtotal: ${money(subtotal)}\nDesconto: ${percent}% (${money(discount)})\nTotal: ${money(subtotal-discount)}.\nComo faço para pagar?`;
   function showStep(index: number) { setStep(index); if (index === 0 && activePlace) { setActivePlace(false); setActiveEvent(null); requestAnimationFrame(() => document.getElementById("busca")?.scrollIntoView({behavior:"smooth",block:"center"})); } else document.getElementById(steps[index].target)?.scrollIntoView({ behavior: "smooth", block: "center" }); }
+  if (!entered) return <main className="welcome"><header className="welcomeHeader"><div className="brand"><span className="brandIcon"><Camera size={21}/></span><span>DRONE<span>CAM</span>PRO<small>FOTOGRAFIA EM MOVIMENTO</small></span></div><a href="/admin">Área do fotógrafo</a></header><div className="welcomeBody"><div className="welcomeCopy"><div className="welcomeEyebrow">SEUS MELHORES MOMENTOS</div><h1>Seu momento merece<br/><em>ser lembrado.</em></h1><p>Passou pelo Farol Ponta Verde? Encontre as fotos feitas no dia da sua visita e escolha seus melhores cliques.</p><div className="welcomeSteps"><div><span>01</span><p>Encontre<br/><strong>o local</strong></p></div><div><span>02</span><p>Escolha<br/><strong>a data</strong></p></div><div><span>03</span><p>Selecione<br/><strong>suas fotos</strong></p></div></div><button className="primary welcomeEnter" onClick={()=>{try{sessionStorage.setItem("dronecampro-visit","1")}catch{} setEntered(true);window.scrollTo(0,0)}}>Encontrar minhas fotos</button><a className="welcomeHelp" href={whatsappGeral} target="_blank" rel="noreferrer"><MessageCircle size={18}/> Precisa de ajuda? Fale conosco</a></div><div className="welcomeVisual" role="img" aria-label="Farol Ponta Verde e o mar em Maceió"><div className="welcomeImageCaption"><span>ALAGOAS, BRASIL</span><strong>Farol Ponta Verde</strong></div></div></div><div className="welcomeBottom"><span>FOTOGRAFIA QUE GUARDA HISTÓRIAS</span><span>DRONECAMPRO</span></div></main>;
   return <main>
     <header className="header"><a className="brand" href="#inicio" aria-label="DroneCamPro início"><span className="brandIcon"><Camera size={21}/></span><span>DRONE<span>CAM</span>PRO<small>FOTOGRAFIA EM MOVIMENTO</small></span></a><nav><a href="#galerias">Galerias</a><a href="#sobre">Sobre</a><button onClick={() => showStep(0)}><CircleHelp size={17}/> Como funciona</button></nav><div className="headerActions"><a className="headerContact" href={whatsappSite} target="_blank" rel="noreferrer"><MessageCircle size={17}/> Fale conosco</a><button className="cartButton" onClick={openCart} aria-label={`Abrir carrinho com ${cart.length} fotos`}><ShoppingBag size={20}/><span>{cart.length}</span></button></div></header>
     <section className="hero" id="inicio"><div className="heroImage"/><div className="heroShade"/><div className="heroContent"><div className="eyebrow"><span/> FOTOGRAFIA DE AÇÃO E AVENTURA</div><h1>Viva o momento.<br/><em>Reviva cada clique.</em></h1><p>Da adrenalina à conquista, registramos os momentos que merecem ser lembrados para sempre.</p><div className="heroActions"><a className="primary" href="#galerias">Encontrar minhas fotos</a><button className="outline" onClick={() => showStep(0)}><CircleHelp size={18}/> Como funciona</button></div><div className="heroFooter"><span>SEU MOMENTO EM FOCO</span><span>DRONECAMPRO / BRASIL</span></div></div></section>
