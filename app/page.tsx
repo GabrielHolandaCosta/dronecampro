@@ -39,7 +39,8 @@ export default function Home() {
   const allPhotos = [...demos, ...photos];
   const eventGroups = Array.from(allPhotos.reduce((groups, photo) => { const key=eventKey(photo); const group=groups.get(key) || []; group.push(photo); groups.set(key,group); return groups; }, new Map<string, Photo[]>()).entries()).sort(([a],[b]) => a === "sem-data" ? 1 : b === "sem-data" ? -1 : b.localeCompare(a));
   const normalized = (value:string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt-BR");
-  const placeMatches = normalized("Farol Ponta Verde Maceió AL").includes(normalized(query.trim()));
+  const placeSearch = normalized("Farol Ponta Verde Maceió Alagoas AL");
+  const placeMatches = normalized(query.trim()).split(/[\s,/-]+/).filter(Boolean).every(term => placeSearch.includes(term));
   const filteredEvents = eventGroups.filter(([key]) => !dateFilter || key === dateFilter);
   const eventPhotos = eventGroups.find(([key]) => key === activeEvent)?.[1] || [];
   const subtotal = cart.reduce((sum, photo) => sum + photo.priceCents, 0);
