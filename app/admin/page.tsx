@@ -68,9 +68,9 @@ export default function Admin() {
         if(!ALLOWED_TYPES.includes(item.file.type)) throw new Error("Formato não aceito. Use JPG, PNG ou WebP.");
         if(item.file.size>MAX_SIZE || !item.file.size) throw new Error("Arquivo vazio ou maior que 20 MB.");
         const preview=await watermarked(item.file);
-        const form=new FormData(); form.set("original",item.file); form.set("preview",preview,"preview.jpg"); form.set("uploadId",item.id);
-        form.set("title",fileTitle(item.file)); form.set("event","Farol Ponta Verde"); form.set("location","Maceió / AL"); form.set("eventDate",settings.date); form.set("priceCents",String(settings.priceCents));
-        const response=await fetch("/api/photos",{method:"POST",body:form}); const data=await response.json() as {error?:string};
+        async function sendParts(blob:Blob,kind:string){const count=Math.ceil(blob.size/2_000_000);for(let index=0;index<count;index++){const form=new FormData();form.set("id",item.id);form.set("kind",kind);form.set("index",String(index));form.set("chunk",blob.slice(index*2_000_000,(index+1)*2_000_000),"chunk");const response=await fetch("/api/chunks",{method:"POST",body:form});if(!response.ok){const data=await response.json().catch(()=>({})) as {error?:string};throw new Error(data.error || "Falha ao enviar parte do arquivo.");}}return count;}
+        const originalParts=await sendParts(item.file,"original"),previewParts=await sendParts(preview,"preview");
+        const response=await fetch("/api/photos",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:item.id,title:fileTitle(item.file),eventDate:settings.date,priceCents:settings.priceCents,originalType:item.file.type,originalSize:item.file.size,originalParts,previewSize:preview.size,previewParts})}); const data=await response.json() as {error?:string};
         if(!response.ok)throw new Error(data.error || "Não foi possível publicar.");
         changeItem(item.id,{status:"publicada"}); succeeded++;
       } catch(error) {changeItem(item.id,{status:"erro",error:error instanceof Error?error.message:"Falha ao enviar."});failed++;}

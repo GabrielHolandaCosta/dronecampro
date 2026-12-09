@@ -1,9 +1,3 @@
-import { env } from "cloudflare:workers";
-export async function GET(_request: Request, {params}: {params: Promise<{id:string}>}) {
-  const {id} = await params;
-  if (!env.DB || !env.BUCKET || !/^[a-f0-9-]{36}$/.test(id)) return new Response(null,{status:404});
-  const photo = await env.DB.prepare("SELECT preview_key FROM photos WHERE id = ?").bind(id).first<{preview_key:string}>();
-  if (!photo) return new Response(null,{status:404});
-  const image = await env.BUCKET.get(photo.preview_key);
-  return image ? new Response(image.body,{headers:{"Content-Type":"image/jpeg","Cache-Control":"public, max-age=86400","X-Content-Type-Options":"nosniff"}}) : new Response(null,{status:404});
-}
+import { getDatabase } from "@netlify/database";
+import { getStore } from "@netlify/blobs";
+export async function GET(_request:Request,{params}:{params:Promise<{id:string}>}){const {id}=await params;if(!/^[a-f0-9-]{36}$/i.test(id))return new Response(null,{status:404});const db=getDatabase();const rows=await db.sql<{preview_key:string}>`SELECT preview_key FROM photos WHERE id=${id}`;if(!rows.length)return new Response(null,{status:404});const store=getStore({name:"dronecampro-uploads",consistency:"strong"});const bytes=await store.get(rows[0].preview_key,{type:"arrayBuffer"});return bytes?new Response(bytes,{headers:{"Content-Type":"image/jpeg","Cache-Control":"public, max-age=86400","X-Content-Type-Options":"nosniff"}}):new Response(null,{status:404});}

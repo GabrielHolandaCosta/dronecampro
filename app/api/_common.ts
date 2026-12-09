@@ -1,10 +1,8 @@
-import { env } from "cloudflare:workers";
-
 const enc = new TextEncoder();
 function hex(bytes: ArrayBuffer) { return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, "0")).join(""); }
 export async function signature(value: string) {
-  if (!env.SESSION_SECRET) throw new Error("SESSION_SECRET ausente");
-  const key = await crypto.subtle.importKey("raw", enc.encode(env.SESSION_SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  if (!process.env.SESSION_SECRET) throw new Error("SESSION_SECRET ausente");
+  const key = await crypto.subtle.importKey("raw", enc.encode(process.env.SESSION_SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   return hex(await crypto.subtle.sign("HMAC", key, enc.encode(value)));
 }
 export async function equal(a: string, b: string) {
